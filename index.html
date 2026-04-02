@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Dynamic animated gradient background overlay -->
+    <div class="bg-gradient" id="bg-gradient"></div>
+
+    <main class="app-container">
+        <!-- Header: Search & Location -->
+        <header class="top-bar">
+            <div class="search-box">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Search for cities..." autocomplete="off">
+                <ul class="suggestions-dropdown" id="suggestions-dropdown">
+                    <!-- Dynamic Search Results -->
+                </ul>
+            </div>
+            <button class="icon-btn" id="location-btn" aria-label="Use Current Location">
+                <i class="ph ph-target"></i>
+            </button>
+            <button class="icon-btn" id="unit-toggle" aria-label="Toggle Celsius/Fahrenheit">
+                °C
+            </button>
+        </header>
+
+        <!-- Loading State Overlay -->
+        <div class="loader-overlay" id="loader">
+            <i class="ph ph-spinner-gap ph-spin"></i>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <div id="weather-content" class="fade-in hidden">
+            <!-- Hero Section: Current Weather -->
+            <section class="current-weather">
+                <div class="weather-hero">
+                    <h1 id="city-name">Loading...</h1>
+                    <p id="date-time">--</p>
+                    <div class="temp-display">
+                        <i id="main-weather-icon" class="ph ph-cloud-sun weather-main-icon"></i>
+                        <h2 id="current-temp">--°</h2>
+                    </div>
+                    <p id="weather-description" class="weather-desc">--</p>
+                    <p id="feels-like" class="feels-like">Feels like --°</p>
+                </div>
+
+                <!-- Current Details Grid -->
+                <div class="details-grid">
+                    <div class="detail-card glass">
+                        <i class="ph ph-drop"></i>
+                        <div>
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity-val">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-card glass">
+                        <i class="ph ph-wind"></i>
+                        <div>
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="wind-val">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-card glass">
+                        <i class="ph ph-gauge"></i>
+                        <div>
+                            <span class="label">Pressure</span>
+                            <span class="value" id="pressure-val">-- hPa</span>
+                        </div>
+                    </div>
+                    <div class="detail-card glass">
+                        <i class="ph ph-cloud"></i>
+                        <div>
+                            <span class="label">Cloud Cover</span>
+                            <span class="value" id="cloud-val">--%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast Sections -->
+            <section class="forecast-section">
+                <!-- Toggle between Hourly / Daily -->
+                <div class="forecast-tabs">
+                    <button class="tab-btn active" data-target="hourly">24-Hour Forecast</button>
+                    <button class="tab-btn" data-target="daily">7-Day Forecast</button>
+                </div>
+
+                <div class="forecast-container glass">
+                    <div id="hourly-forecast" class="forecast-row fade-in">
+                        <!-- Dynamic Hourly Cards -->
+                    </div>
+                    <div id="daily-forecast" class="forecast-column fade-in hidden">
+                        <!-- Dynamic Daily Rows -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

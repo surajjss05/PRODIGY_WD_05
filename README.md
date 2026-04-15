@@ -3,7 +3,7 @@
 
 A responsive weather web app that fetches real-time weather data based on the user's location or a searched city — displaying current conditions, temperature, humidity, wind speed, pressure, and more.
 
-🔴 **Live Demo:** [https://whetrapp.netlify.app/](https://whetrapp.netlify.app/)
+🔴 **Live Demo:** [https://whetrapp.netlify.app/](https://whethe.netlify.app/)
 
 ---
 
